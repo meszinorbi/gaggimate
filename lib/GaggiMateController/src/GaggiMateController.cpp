@@ -162,15 +162,17 @@ void GaggiMateController::registerBoardConfig(ControllerConfig config) { configs
 
 void GaggiMateController::detectBoard() {
     constexpr int MAX_DETECT_RETRIES = 3;
-    pinMode(DETECT_EN_PIN, OUTPUT);
-    pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
+    // pinMode(DETECT_EN_PIN, OUTPUT);
+    // pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
 
     for (int attempt = 0; attempt < MAX_DETECT_RETRIES; attempt++) {
-        digitalWrite(DETECT_EN_PIN, HIGH);
-        delay(10); // Allow voltage to stabilize before ADC read
-        uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
-        digitalWrite(DETECT_EN_PIN, LOW);
-        int boardId = round(((float)millivolts) / 100.0f - 0.5f);
+        // digitalWrite(DETECT_EN_PIN, HIGH);
+        // delay(10); // Allow voltage to stabilize before ADC read
+        // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
+        uint16_t millivolts = 0;
+        // digitalWrite(DETECT_EN_PIN, LOW);
+        // int boardId = round(((float)millivolts) / 100.0f - 0.5f);
+        int boardId = 3;
         ESP_LOGI(LOG_TAG, "Board detect attempt %d/%d: ID=%d (raw: %d mV)", attempt + 1, MAX_DETECT_RETRIES, boardId, millivolts);
         for (ControllerConfig config : configs) {
             if (config.autodetectValue == boardId) {
